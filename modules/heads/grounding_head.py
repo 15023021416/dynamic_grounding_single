@@ -139,5 +139,30 @@ class SequentialVisTAGroundHead(nn.Module):
         return og3d_logits
         
 
+@HEADS_REGISTRY.register()
+class AnchorHead(nn.Module):
+    def __init__(self, cfg, input_size=768, hidden_size=768, dropout=0.3):
+        super().__init__()
+        self.anchor_cls_head = get_mlp_head(input_size, hidden_size, 1, dropout=dropout)
+
+    def forward(self, obj_embeds, obj_masks, top_k=3):
+        anchor_logits = self.anchor_cls_head(obj_embeds).squeeze(2) # (B, N)
+        if obj_masks is not None:
+            anchor_logits = anchor_logits.masked_fill(obj_masks.logical_not(), -float('inf'))
+        
+        B, N = anchor_logits.shape
+        curr_k = min(top_k, N)
+        
+        topk_scores, topk_indices = torch.topk(anchor_logits, curr_k, dim=1)
+        
+        if curr_k < top_k:
+            pad_size = top_k - curr_k
+            pad_scores = torch.full((B, pad_size), -float('inf'), device=anchor_logits.device)
+            pad_indices = torch.full((B, pad_size), -1, device=anchor_logits.device)
+            topk_scores = torch.cat([topk_scores, pad_scores], dim=1)
+            topk_indices = torch.cat([topk_indices, pad_indices], dim=1)
+            
+        return anchor_logits, topk_indices, topk_scores
+
 
 

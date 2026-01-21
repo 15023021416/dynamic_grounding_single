@@ -65,7 +65,7 @@ data_wrapper:
 # Training details
 trainer: "MultitaskTrainer"
 ckpt_path: ""
-pretrain_ckpt_path: "/projects/_hdd/ziyan01/sg3d/data/sequential_grounding/saved_models/vista-finetune/pytorch_model.bin"
+pretrain_ckpt_path: "/projects/_hdd/ziyan01/sg3d/data/sequential_grounding/saved_models/vista-finetune"
 
 # dataloader details
 dataloader:

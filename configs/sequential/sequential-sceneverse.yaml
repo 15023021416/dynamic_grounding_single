@@ -167,8 +167,17 @@ model:
       num_attention_heads: 32
       num_layers: 2
     lr: 1e-4
+
+  heads:
+    anchor_head:
+      name: AnchorHead
+      args:
+        input_size: 768
+        hidden_size: 768
+        dropout: 0.3
+      lr: 1e-4
     
       
-  loss_list: [LLMLoss, SequentialGroundLoss, obj_cls_post_loss]
+  loss_list: [LLMLoss, SequentialGroundLoss, AnchorLoss, obj_cls_post_loss]
   vis_loss_list: []
-  loss_weights: {'SequentialGroundLoss': 1}
+  loss_weights: {'SequentialGroundLoss': 1, 'AnchorLoss': 1.0}

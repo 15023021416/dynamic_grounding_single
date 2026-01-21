@@ -68,7 +68,7 @@ data_wrapper:
 # Training details
 trainer: "MultitaskTrainer"
 ckpt_path: ""
-pretrain_ckpt_path: "/projects/_hdd/ziyan01/sg3d/data/sequential_grounding/saved_models/vista-finetune/pytorch_model.bin"
+pretrain_ckpt_path: "/projects/_hdd/ziyan01/sg3d/data/sequential_grounding/saved_models/vista-finetune"
 
 # dataloader details
 dataloader:
@@ -90,8 +90,8 @@ solver:
     name: "warmup_cosine"
     args:
       warmup_steps: 5000
-  epochs: 1
-  epochs_per_eval: 1
+  epochs: 50
+  epochs_per_eval: 10
   epochs_per_save: 0
 
 eval:
@@ -129,7 +129,7 @@ model:
         dim_loc: 6
         pairwise_rel_type: "center"
         use_matmul_label: False
-        glove_path: "/projects/_hdd/ziyan01/sg3d/data/sequential_grounding/release_data/glove.6B.300d.txt"
+        glove_path: "/projects/_hdd/ziyan01/sg3d/data/sequential_grounding/release_data"
     lr: 1e-4
   grounding:
     name: "UnifiedSpatialCrossEncoderV2"

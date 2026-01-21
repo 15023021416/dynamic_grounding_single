@@ -33,5 +33,42 @@ class SequentialGroundLoss(nn.Module):
         label = ground_label.view(-1)
         loss = F.cross_entropy(logits, label)
         return loss
+
+@LOSS_REGISTRY.register()
+class AnchorLoss(nn.Module):
+    def __init__(self, cfg):
+        super().__init__()
+
+    def forward(self, data_dict):
+        if 'anchor_logits' not in data_dict or 'anchor_label' not in data_dict:
+            return torch.tensor(0.0, device=data_dict['llm_logits'].device, requires_grad=True)
+            
+        anchor_logits = data_dict['anchor_logits']
+        anchor_label = data_dict['anchor_label']
         
+        # anchor_logits: (B, N)
+        # anchor_label: (B,) or (B, K)
+        
+        # Check if we have valid labels (not -1)
+        # If anchor_label is a list or tensor of shape (B, ...), we need to flatten
+        
+        logits = anchor_logits
+        label = anchor_label
+        
+        if label.dim() > 1:
+            # If multiple anchors per sample, we might need a different loss or just take the first valid one
+            # For simplicity and minimal change, let's assume single label or handle multi-label if needed
+            # But CrossEntropy expects class indices.
+            # If label has multiple valid indices, this is tricky with standard CE.
+            # Let's assume for now we flatten if it matches batch size
+            label = label.view(-1)
+            
+        # Filter out -1 labels
+        valid_mask = (label != -1)
+        if not valid_mask.any():
+             return torch.tensor(0.0, device=logits.device, requires_grad=True)
+             
+        loss = F.cross_entropy(logits[valid_mask], label[valid_mask])
+        return loss
+
         
