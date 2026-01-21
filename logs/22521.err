@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/projects/_hdd/ziyan01/sg3d/run.py", line 9, in <module>
+    from trainer.build import build_trainer
+  File "/projects/_hdd/ziyan01/sg3d/trainer/__init__.py", line 11, in <module>
+    globals()[module_name] = importlib.import_module("." + module_name, package=__name__)
+  File "/projects/ziyan01/.conda/envs/sg3d/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "/projects/_hdd/ziyan01/sg3d/trainer/query3d_trainer.py", line 5, in <module>
+    from trainer.build import TRAINER_REGISTRY
+  File "/projects/_hdd/ziyan01/sg3d/trainer/build.py", line 22, in <module>
+    from model.build import build_model
+  File "/projects/_hdd/ziyan01/sg3d/model/__init__.py", line 11, in <module>
+    globals()[module_name] = importlib.import_module("." + module_name, package=__name__)
+  File "/projects/ziyan01/.conda/envs/sg3d/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "/projects/_hdd/ziyan01/sg3d/model/sequential_grounder.py", line 10, in <module>
+    from peft import LoraConfig, get_peft_model
+  File "/projects/ziyan01/.conda/envs/sg3d/lib/python3.9/site-packages/peft/__init__.py", line 17, in <module>
+    from .auto import (
+  File "/projects/ziyan01/.conda/envs/sg3d/lib/python3.9/site-packages/peft/auto.py", line 32, in <module>
+    from .peft_model import (
+  File "/projects/ziyan01/.conda/envs/sg3d/lib/python3.9/site-packages/peft/peft_model.py", line 37, in <module>
+    from transformers import Cache, DynamicCache, EncoderDecoderCache, HybridCache, PreTrainedModel
+ImportError: cannot import name 'Cache' from 'transformers' (/projects/ziyan01/.conda/envs/sg3d/lib/python3.9/site-packages/transformers/__init__.py)

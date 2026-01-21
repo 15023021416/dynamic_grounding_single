@@ -1,0 +1,10 @@
+Disabling PyTorch because PyTorch >= 2.1 is required but found 2.0.0
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Cannot find primary config 'sequential-sceneverse.yaml'. Check that it's in your config search path.
+
+Config search path:
+	provider=hydra, path=pkg://hydra.conf
+	provider=main, path=file:///projects/_hdd/ziyan01/sg3d/configs/vista
+	provider=schema, path=structured://
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.

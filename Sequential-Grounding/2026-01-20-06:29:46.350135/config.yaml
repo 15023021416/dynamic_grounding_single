@@ -1,0 +1,153 @@
+name: Sequential-Grounding
+rng_seed: 42
+num_gpu: 1
+mode: train
+note: ''
+base_dir: ''
+exp_dir: !!python/object/apply:pathlib.PosixPath
+- Sequential-Grounding
+- 2026-01-20-06:29:46.350135
+resume: false
+debug:
+  flag: false
+  hard_debug: false
+  debug_size: 4
+logger:
+  name: wandb
+  entity: ziyan01
+  autoname: true
+  run_id: xlvmbxrs
+data:
+  load_scan_options:
+    load_inst_info: true
+    load_pc_info: true
+    load_segment_info: false
+    load_image_segment_feat: false
+    load_point_segment_feat: false
+    load_image_obj_feat: false
+    load_voxel_obj_feat: false
+  process_num: 0
+  scene_verse_base: /projects/_hdd/ziyan01/sg3d/data/scene_verse_base
+  scene_verse_aux: /projects/_hdd/ziyan01/sg3d/data/scene_verse_aux
+  scene_verse_pred: /projects/_hdd/ziyan01/sg3d/data/scene_verse_pred
+  sequential_grounding_base: /projects/_hdd/ziyan01/sg3d/data/sequential_grounding/release_data
+  multi_step_context: true
+  drop_data_percent: 0.0
+  train:
+  - SequentialGroundingSingleStepScanNet
+  - SequentialGroundingSingleStep3RScan
+  - SequentialGroundingSingleStepMultiScan
+  - SequentialGroundingSingleStepARKitScenes
+  - SequentialGroundingSingleStepHM3D
+  val:
+  - SequentialGroundingSingleStepScanNet
+  - SequentialGroundingSingleStep3RScan
+  - SequentialGroundingSingleStepMultiScan
+  - SequentialGroundingSingleStepARKitScenes
+  - SequentialGroundingSingleStepHM3D
+  test:
+  - SequentialGroundingSingleStepScanNet
+  - SequentialGroundingSingleStep3RScan
+  - SequentialGroundingSingleStepMultiScan
+  - SequentialGroundingSingleStepARKitScenes
+  - SequentialGroundingSingleStepHM3D
+  SequentialGroundingSingleStepScanNet:
+    pc_type: gt
+    evaluator: SequentialGroundingSingleStepEval
+  SequentialGroundingSingleStep3RScan:
+    pc_type: gt
+    evaluator: SequentialGroundingSingleStepEval
+  SequentialGroundingSingleStepMultiScan:
+    pc_type: gt
+    evaluator: SequentialGroundingSingleStepEval
+  SequentialGroundingSingleStepARKitScenes:
+    pc_type: gt
+    evaluator: SequentialGroundingSingleStepEval
+  SequentialGroundingSingleStepHM3D:
+    pc_type: gt
+    evaluator: SequentialGroundingSingleStepEval
+task: Query3D
+data_wrapper:
+  train: UnifiedTaskDatasetWrapper
+  val: UnifiedTaskDatasetWrapper
+  test: UnifiedTaskDatasetWrapper
+  tokenizer: bert-base-uncased
+  generation_tokenizer: t5-small
+trainer: MultitaskTrainer
+ckpt_path: ''
+pretrain_ckpt_path: /projects/_hdd/ziyan01/sg3d/data/sequential_grounding/saved_models/vista-finetune/pytorch_model.bin
+dataloader:
+  batchsize: 32
+  num_workers: 5
+  balance_dataset: false
+  filter_empty_annotations: false
+solver:
+  gradient_accumulation_steps: 1
+  lr: 0.0001
+  grad_norm: 5.0
+  optim:
+    name: AdamW
+    args:
+      betas:
+      - 0.9
+      - 0.98
+  sched:
+    name: warmup_cosine
+    args:
+      warmup_steps: 5000
+  epochs: 1
+  epochs_per_eval: 1
+  epochs_per_save: 0
+eval:
+  save: false
+pretrained_weights_dir: /projects/_hdd/ziyan01/sg3d/data/sequential_grounding/pointnet
+model:
+  name: Vista3DSeq
+  language:
+    name: BERTLanguageEncoder
+    args:
+      weights: bert-base-uncased
+      hidden_size: 768
+      num_hidden_layers: 4
+      num_attention_heads: 12
+      type_vocab_size: 2
+    lr: 1.0e-05
+  vision:
+    name: PointTokenizeEncoder
+    args:
+      backbone: pointnet++
+      hidden_size: 768
+      freeze: true
+      path: /projects/_hdd/ziyan01/sg3d/data/sequential_grounding/pointnet/pointnet_sceneverse.pth
+      num_attention_heads: 12
+      spatial_dim: 5
+      num_layers: 4
+      dim_loc: 6
+      pairwise_rel_type: center
+      use_matmul_label: false
+      glove_path: /projects/_hdd/ziyan01/sg3d/data/sequential_grounding/release_data/glove.6B.300d.txt
+    lr: 0.0001
+  grounding:
+    name: UnifiedSpatialCrossEncoderV2
+    args:
+      hidden_size: 768
+      num_attention_heads: 12
+      num_layers: 4
+      dim_loc: 6
+    lr: 0.0001
+  heads:
+    head_list:
+    - ground_head
+    ground_head:
+      name: GroundHeadV1
+      args:
+        hidden_size: 384
+        input_size: 768
+        sem_cls_size: 607
+        dropout: 0.3
+        detach_all_aux_loss: false
+  loss_list:
+  - ground_loss
+  vis_loss_list: []
+  loss_weights:
+    ground_loss: 10.0

@@ -1,0 +1,25 @@
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/projects/_hdd/ziyan01/sg3d/run.py", line 56, in main
+    trainer = build_trainer(cfg)
+  File "/projects/_hdd/ziyan01/sg3d/trainer/build.py", line 195, in build_trainer
+    return TRAINER_REGISTRY.get(cfg.trainer)(cfg)
+  File "/projects/_hdd/ziyan01/sg3d/trainer/multitask_trainer.py", line 18, in __init__
+    super().__init__(cfg)
+  File "/projects/_hdd/ziyan01/sg3d/trainer/build.py", line 97, in __init__
+    self.data_loaders = {key : build_dataloader(cfg, split=key) for key in keys}
+  File "/projects/_hdd/ziyan01/sg3d/trainer/build.py", line 97, in <dictcomp>
+    self.data_loaders = {key : build_dataloader(cfg, split=key) for key in keys}
+  File "/projects/_hdd/ziyan01/sg3d/data/build.py", line 57, in build_dataloader
+    dataset = get_dataset(cfg, split)
+  File "/projects/_hdd/ziyan01/sg3d/data/build.py", line 19, in get_dataset
+    _dataset = DATASET_REGISTRY.get(dataset_name)(cfg, split)
+  File "/projects/_hdd/ziyan01/sg3d/data/datasets/sequential_grounding.py", line 222, in __init__
+    super().__init__(cfg, 'ScanNet', split)
+  File "/projects/_hdd/ziyan01/sg3d/data/datasets/sequential_grounding.py", line 147, in __init__
+    self.lang_data, self.scan_ids = self._load_lang()
+  File "/projects/_hdd/ziyan01/sg3d/data/datasets/sequential_grounding.py", line 184, in _load_lang
+    anno_data_pre_filter = json.load(open(anno_file_base))
+FileNotFoundError: [Errno 2] No such file or directory: '/projects/_hdd/ziyan01/sg3d/data/sequential_grounding/release_data/release_data/train.json'
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
